@@ -36,6 +36,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       query: _searchController.text,
       status: _selectedStatus,
     );
+    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -46,6 +47,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           final columns = ResponsiveLayout.gridColumns(constraints.maxWidth);
           return ResponsiveContainer(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: AppSpacing.md),
                 TextField(
@@ -53,7 +55,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
                     hintText: 'Search by item, location, or category...',
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                      color: AppColors.softOrangeDark,
+                    ),
                     suffixIcon: _searchController.text.isEmpty
                         ? null
                         : IconButton(
@@ -91,13 +96,43 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
+                Text(
+                  '${items.length} report${items.length == 1 ? '' : 's'} shown',
+                  style: textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Expanded(
                   child: items.isEmpty
                       ? Center(
-                          child: Text(
-                            'No matching reports found.',
-                            style: Theme.of(context).textTheme.bodyLarge,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.softOrangeLight,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.search_off_rounded,
+                                  size: 32,
+                                  color: AppColors.navy,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                'No matching reports found.',
+                                style: textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Try adjusting your search or filter.',
+                                style: textTheme.bodyMedium,
+                              ),
+                            ],
                           ),
                         )
                       : GridView.builder(
@@ -108,7 +143,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                             crossAxisCount: columns,
                             crossAxisSpacing: 12,
                             mainAxisSpacing: 12,
-                            childAspectRatio: columns == 1 ? 2.1 : 1.55,
+                            childAspectRatio: columns == 1 ? 1.85 : 1.4,
                           ),
                           itemBuilder: (context, index) {
                             final item = items[index];

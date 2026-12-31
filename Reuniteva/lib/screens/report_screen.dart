@@ -74,6 +74,9 @@ class _ReportScreenState extends State<ReportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Report an Item'),
@@ -82,107 +85,132 @@ class _ReportScreenState extends State<ReportScreen> {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
         child: ResponsiveContainer(
           maxWidth: 720,
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SegmentedButton<ItemStatus>(
-                  segments: const [
-                    ButtonSegment(
-                      value: ItemStatus.lost,
-                      label: Text('Lost Item'),
-                      icon: Icon(Icons.search_rounded),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Share clear details',
+                      style: textTheme.titleLarge,
                     ),
-                    ButtonSegment(
-                      value: ItemStatus.found,
-                      label: Text('Found Item'),
-                      icon: Icon(Icons.verified_outlined),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Accurate descriptions help owners identify items faster.',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    SegmentedButton<ItemStatus>(
+                      segments: const [
+                        ButtonSegment(
+                          value: ItemStatus.lost,
+                          label: Text('Lost Item'),
+                          icon: Icon(Icons.search_rounded),
+                        ),
+                        ButtonSegment(
+                          value: ItemStatus.found,
+                          label: Text('Found Item'),
+                          icon: Icon(Icons.verified_outlined),
+                        ),
+                      ],
+                      selected: {_status},
+                      onSelectionChanged: (selection) {
+                        setState(() => _status = selection.first);
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _titleController,
+                      decoration: const InputDecoration(
+                        labelText: 'Item Title',
+                        hintText: 'e.g., Black Leather Wallet',
+                        prefixIcon: Icon(Icons.label_outline_rounded),
+                      ),
+                      validator: (value) =>
+                          (value == null || value.trim().isEmpty)
+                              ? 'Please enter an item title.'
+                              : null,
+                    ),
+                    const SizedBox(height: 16),
+                    DropdownButtonFormField<String>(
+                      initialValue: _category,
+                      decoration: const InputDecoration(
+                        labelText: 'Category',
+                        prefixIcon: Icon(Icons.category_outlined),
+                      ),
+                      items: _categories
+                          .map(
+                            (category) => DropdownMenuItem(
+                              value: category,
+                              child: Text(category),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _category = value);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _locationController,
+                      decoration: const InputDecoration(
+                        labelText: 'Location',
+                        hintText: 'Where was it lost or found?',
+                        prefixIcon: Icon(Icons.location_on_outlined),
+                      ),
+                      validator: (value) =>
+                          (value == null || value.trim().isEmpty)
+                              ? 'Please provide a location.'
+                              : null,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _descriptionController,
+                      maxLines: 4,
+                      decoration: const InputDecoration(
+                        labelText: 'Description',
+                        hintText: 'Add helpful identifying details...',
+                        alignLabelWithHint: true,
+                      ),
+                      validator: (value) =>
+                          (value == null || value.trim().isEmpty)
+                              ? 'Please add a short description.'
+                              : null,
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _contactController,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(
+                        labelText: 'Contact Email or Phone',
+                        prefixIcon: Icon(Icons.contact_mail_outlined),
+                      ),
+                      validator: (value) =>
+                          (value == null || value.trim().isEmpty)
+                              ? 'Please provide contact information.'
+                              : null,
+                    ),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: _submit,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.softOrange,
+                        foregroundColor: AppColors.navy,
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                      ),
+                      icon: const Icon(Icons.send_rounded),
+                      label: const Text('Submit Report'),
                     ),
                   ],
-                  selected: {_status},
-                  onSelectionChanged: (selection) {
-                    setState(() => _status = selection.first);
-                  },
                 ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Item Title',
-                    hintText: 'e.g., Black Leather Wallet',
-                  ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Please enter an item title.'
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<String>(
-                  initialValue: _category,
-                  decoration: const InputDecoration(
-                    labelText: 'Category',
-                  ),
-                  items: _categories
-                      .map(
-                        (category) => DropdownMenuItem(
-                          value: category,
-                          child: Text(category),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) {
-                      setState(() => _category = value);
-                    }
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _locationController,
-                  decoration: const InputDecoration(
-                    labelText: 'Location',
-                    hintText: 'Where was it lost or found?',
-                    prefixIcon: Icon(Icons.location_on_outlined),
-                  ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Please provide a location.'
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _descriptionController,
-                  maxLines: 4,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
-                    hintText: 'Add helpful identifying details...',
-                    alignLabelWithHint: true,
-                  ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Please add a short description.'
-                      : null,
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _contactController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    labelText: 'Contact Email or Phone',
-                    prefixIcon: Icon(Icons.contact_mail_outlined),
-                  ),
-                  validator: (value) => (value == null || value.trim().isEmpty)
-                      ? 'Please provide contact information.'
-                      : null,
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  onPressed: _submit,
-                  icon: const Icon(Icons.send_rounded),
-                  label: const Text('Submit Report'),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

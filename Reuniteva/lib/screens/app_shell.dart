@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/reuniteva_item.dart';
 import '../services/reuniteva_service.dart';
+import '../themes/app_theme.dart';
 import '../widgets/responsive_layout.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
@@ -47,7 +48,15 @@ class _AppShellState extends State<AppShell> {
       _selectedIndex = 1;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Report submitted successfully.')),
+      const SnackBar(
+        content: Row(
+          children: [
+            Icon(Icons.check_circle_rounded, color: AppColors.softOrange),
+            SizedBox(width: 10),
+            Text('Report submitted successfully.'),
+          ],
+        ),
+      ),
     );
   }
 
@@ -88,12 +97,12 @@ class _AppShellState extends State<AppShell> {
         label: 'Explore',
       ),
       NavigationDestination(
-        icon: Icon(Icons.add_circle_outline),
+        icon: Icon(Icons.add_circle_outline_rounded),
         selectedIcon: Icon(Icons.add_circle_rounded),
         label: 'Report',
       ),
       NavigationDestination(
-        icon: Icon(Icons.person_outline),
+        icon: Icon(Icons.person_outline_rounded),
         selectedIcon: Icon(Icons.person_rounded),
         label: 'Profile',
       ),
@@ -123,12 +132,18 @@ class _AppShellState extends State<AppShell> {
             onDestinationSelected: (index) =>
                 setState(() => _selectedIndex = index),
             leading: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                child: Icon(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              child: Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: AppColors.navy,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
                   Icons.hub_rounded,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: AppColors.softOrange,
+                  size: 24,
                 ),
               ),
             ),
@@ -144,12 +159,12 @@ class _AppShellState extends State<AppShell> {
                 label: Text('Explore'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.add_circle_outline),
+                icon: Icon(Icons.add_circle_outline_rounded),
                 selectedIcon: Icon(Icons.add_circle_rounded),
                 label: Text('Report'),
               ),
               NavigationRailDestination(
-                icon: Icon(Icons.person_outline),
+                icon: Icon(Icons.person_outline_rounded),
                 selectedIcon: Icon(Icons.person_rounded),
                 label: Text('Profile'),
               ),

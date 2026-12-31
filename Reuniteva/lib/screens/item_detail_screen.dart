@@ -41,22 +41,30 @@ class ItemDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         child: Text(
                           item.title,
-                          style: textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: textTheme.headlineSmall,
                         ),
                       ),
+                      const SizedBox(width: 12),
                       StatusBadge(status: item.status),
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    item.description,
-                    style: textTheme.bodyLarge,
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                    ),
+                    child: Text(
+                      item.description,
+                      style: textTheme.bodyLarge,
+                    ),
                   ),
                   const Divider(height: 32),
                   _DetailRow(
@@ -64,32 +72,32 @@ class ItemDetailScreen extends StatelessWidget {
                     label: 'Category',
                     value: item.category,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   _DetailRow(
-                    icon: Icons.location_on_outlined,
+                    icon: Icons.location_on_rounded,
                     label: 'Location',
                     value: item.location,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   _DetailRow(
                     icon: Icons.calendar_today_outlined,
                     label: 'Date Reported',
                     value: _formatDate(item.dateReported),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   _DetailRow(
-                    icon: Icons.person_outline,
+                    icon: Icons.person_outline_rounded,
                     label: 'Reported By',
                     value: item.reportedBy,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   _DetailRow(
                     icon: Icons.email_outlined,
                     label: 'Contact',
                     value: item.contactInfo,
                   ),
                   if (item.status != ItemStatus.reunited) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
@@ -100,8 +108,9 @@ class ItemDetailScreen extends StatelessWidget {
                         icon: const Icon(Icons.handshake_rounded),
                         label: const Text('Mark as Reunited'),
                         style: FilledButton.styleFrom(
-                          backgroundColor: colorScheme.primary,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          backgroundColor: AppColors.softOrange,
+                          foregroundColor: AppColors.navy,
+                          padding: const EdgeInsets.symmetric(vertical: 15),
                         ),
                       ),
                     ),
@@ -131,11 +140,24 @@ class _DetailRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 20, color: colorScheme.onSurfaceVariant),
+        Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.navyLight : AppColors.softOrangeLight,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            icon,
+            size: 18,
+            color: isDark ? AppColors.softOrange : AppColors.navy,
+          ),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

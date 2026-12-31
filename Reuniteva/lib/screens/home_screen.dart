@@ -23,19 +23,43 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final items = service.allItems;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Reuniteva'),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: AppColors.navy,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(
+                Icons.hub_rounded,
+                color: AppColors.softOrange,
+                size: 18,
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text('Reuniteva'),
+          ],
+        ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 12),
+            padding: const EdgeInsets.only(right: 14),
             child: FilledButton.icon(
               onPressed: onNavigateToReport,
-              icon: const Icon(Icons.add, size: 18),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.softOrange,
+                foregroundColor: AppColors.navy,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              ),
+              icon: const Icon(Icons.add_rounded, size: 18),
               label: const Text('Report'),
             ),
           ),
@@ -52,49 +76,89 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: LinearGradient(
+                      borderRadius: BorderRadius.circular(AppRadius.xl),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
                         colors: [
-                          colorScheme.primary,
-                          colorScheme.secondary,
+                          AppColors.navy,
+                          AppColors.navyLight,
                         ],
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.navy.withValues(alpha: 0.22),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.softOrange.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color:
+                                  AppColors.softOrange.withValues(alpha: 0.45),
+                            ),
+                          ),
+                          child: const Text(
+                            'Community Lost & Found',
+                            style: TextStyle(
+                              color: AppColors.softOrange,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
                         Text(
                           'Reconnect what matters.',
-                          style: textTheme.headlineSmall?.copyWith(
-                            color: colorScheme.onPrimary,
-                            fontWeight: FontWeight.bold,
+                          style: textTheme.headlineMedium?.copyWith(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Report lost or found belongings and help your community reunite them quickly.',
+                          'Report lost or found belongings with clear details so your community can bring them back safely.',
                           style: textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onPrimary.withValues(alpha: 0.9),
+                            color: AppColors.white.withValues(alpha: 0.85),
                           ),
                         ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 20),
                         Wrap(
                           spacing: 12,
-                          runSpacing: 8,
+                          runSpacing: 10,
                           children: [
-                            FilledButton.tonal(
+                            FilledButton.icon(
                               onPressed: onNavigateToExplore,
-                              child: const Text('Browse Reports'),
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppColors.softOrange,
+                                foregroundColor: AppColors.navy,
+                              ),
+                              icon: const Icon(Icons.explore_rounded, size: 18),
+                              label: const Text('Browse Reports'),
                             ),
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: onNavigateToReport,
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: colorScheme.onPrimary,
-                                side: BorderSide(color: colorScheme.onPrimary),
+                                foregroundColor: AppColors.white,
+                                side: BorderSide(
+                                  color: AppColors.white.withValues(alpha: 0.6),
+                                ),
                               ),
-                              child: const Text('Submit Item'),
+                              icon: const Icon(Icons.add_box_outlined, size: 18),
+                              label: const Text('Submit Item'),
                             ),
                           ],
                         ),
@@ -106,15 +170,16 @@ class HomeScreen extends StatelessWidget {
                     crossAxisCount: columns,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: columns == 1 ? 3.8 : 2.6,
+                    childAspectRatio: columns == 1 ? 3.9 : 2.5,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
                       StatCard(
                         label: 'Lost Reports',
-                        value: service.countByStatus(ItemStatus.lost).toString(),
+                        value:
+                            service.countByStatus(ItemStatus.lost).toString(),
                         icon: Icons.search_rounded,
-                        color: AppColors.lost,
+                        color: AppColors.softOrangeDark,
                       ),
                       StatCard(
                         label: 'Found Items',
@@ -139,13 +204,12 @@ class HomeScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Recent Activity',
-                        style: textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: textTheme.titleLarge,
                       ),
-                      TextButton(
+                      TextButton.icon(
                         onPressed: onNavigateToExplore,
-                        child: const Text('See all'),
+                        icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                        label: const Text('See all'),
                       ),
                     ],
                   ),
@@ -158,7 +222,7 @@ class HomeScreen extends StatelessWidget {
                       crossAxisCount: columns,
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
-                      childAspectRatio: columns == 1 ? 2.1 : 1.55,
+                      childAspectRatio: columns == 1 ? 1.85 : 1.4,
                     ),
                     itemBuilder: (context, index) {
                       final item = items[index];
@@ -168,6 +232,7 @@ class HomeScreen extends StatelessWidget {
                       );
                     },
                   ),
+                  const SizedBox(height: AppSpacing.md),
                 ],
               ),
             ),

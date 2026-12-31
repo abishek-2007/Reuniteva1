@@ -22,22 +22,40 @@ class StatusBadge extends StatelessWidget {
     }
   }
 
+  IconData _iconForStatus() {
+    switch (status) {
+      case ItemStatus.lost:
+        return Icons.search_rounded;
+      case ItemStatus.found:
+        return Icons.check_circle_outline_rounded;
+      case ItemStatus.reunited:
+        return Icons.handshake_rounded;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final color = _colorForStatus();
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
+        border: Border.all(color: color.withValues(alpha: 0.28)),
       ),
-      child: Text(
-        status.label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
-            ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(_iconForStatus(), size: 12, color: color),
+          const SizedBox(width: 4),
+          Text(
+            status.label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+        ],
       ),
     );
   }
